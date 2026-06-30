@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Chat History</title>
+    <style>
+        body { font-family: Arial; padding: 40px; }
+        .container { max-width: 500px; }
+        button { padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .success { color: green; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Clear Chatbot History</h1>
+        <p>Click the button below to clear the chatbot message history. This will make the welcome message appear again.</p>
+        <button onclick="clearHistory()">Clear History</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        function clearHistory() {
+            localStorage.removeItem('chatbot_history');
+            document.getElementById('message').innerHTML = '<div class="success">✓ Chat history cleared! Reload the app to see the welcome message.</div>';
+        }
+    </script>
+</body>
+</html>

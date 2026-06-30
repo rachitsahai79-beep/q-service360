@@ -1,0 +1,91 @@
+/* ── LIGHT THEME ─────────────────────────────────────────── */
+:root, [data-theme="light"] {
+  --sb-bg: #ffffff;
+  --sb-border: #e5e7eb;
+  --sb-text: #374151;
+  --sb-muted: #9ca3af;
+  --sb-active-bg: #eff6ff;
+  --sb-active-text: #2563eb;
+  --sb-active-border: #2563eb;
+  --sb-hover-bg: #f9fafb;
+  --sb-icon-bg: #f3f4f6;
+  --sb-icon-border: #e5e7eb;
+
+  --page-bg: #f1f5f9;
+  --topbar-bg: #ffffff;
+  --topbar-border: #e5e7eb;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-border2: #f1f5f9;
+  --kpi-bg: #ffffff;
+  --row-hover: #eff6ff;
+  --popup-bg: #ffffff;
+
+  --text-1: #0f172a;
+  --text-2: #334155;
+  --text-3: #94a3b8;
+  --text-4: #64748b;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --blue: #2563eb;
+
+  --pill-green-bg: #d1fae5; --pill-green-text: #065f46;
+  --pill-amber-bg: #fef3c7; --pill-amber-text: #92400e;
+  --pill-red-bg: #fee2e2;   --pill-red-text: #991b1b;
+  --pill-blue-bg: #dbeafe;  --pill-blue-text: #1e40af;
+  --pill-slate-bg: #f1f5f9; --pill-slate-text: #475569;
+
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
+  --modal-bg: #ffffff;
+}
+
+/* ── DARK THEME ──────────────────────────────────────────── */
+[data-theme="dark"] {
+  --sb-bg: #161d2e;
+  --sb-border: #2d3748;
+  --sb-text: #9ca3af;
+  --sb-muted: #4b5563;
+  --sb-active-bg: rgba(37,99,235,.12);
+  --sb-active-text: #3b82f6;
+  --sb-active-border: #3b82f6;
+  --sb-hover-bg: rgba(255,255,255,.04);
+  --sb-icon-bg: #1e2535;
+  --sb-icon-border: #374151;
+
+  --page-bg: #1e2535;
+  --topbar-bg: #1a2234;
+  --topbar-border: #2d3748;
+  --card-bg: #1a2234;
+  --card-border: #2d3748;
+  --card-border2: #232d42;
+  --kpi-bg: #161d2e;
+  --row-hover: rgba(37,99,235,.07);
+  --popup-bg: #0f172a;
+
+  --text-1: #f1f5f9;
+  --text-2: #d1d5db;
+  --text-3: #4b5563;
+  --text-4: #6b7280;
+
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --blue: #3b82f6;
+
+  --pill-green-bg: rgba(16,185,129,.15);  --pill-green-text: #34d399;
+  --pill-amber-bg: rgba(245,158,11,.15);  --pill-amber-text: #fbbf24;
+  --pill-red-bg: rgba(239,68,68,.15);     --pill-red-text: #f87171;
+  --pill-blue-bg: rgba(59,130,246,.15);   --pill-blue-text: #60a5fa;
+  --pill-slate-bg: rgba(148,163,184,.1);  --pill-slate-text: #94a3b8;
+
+  --input-bg: #111827;
+  --input-border: #374151;
+  --modal-bg: #1a2234;
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@900&amp;display=swap');
+    </style>
+  </defs>
+  <!-- QUENCH wordmark — rounded bold letterforms, cornflower blue -->
+  <text
+    x="50%"
+    y="88"
+    text-anchor="middle"
+    font-family="Nunito, 'Arial Rounded MT Bold', 'Varela Round', Arial, sans-serif"
+    font-weight="900"
+    font-size="96"
+    letter-spacing="4"
+    fill="#8BB8D4"
+  >QUENCH</text>
+</svg>

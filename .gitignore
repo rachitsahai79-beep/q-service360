@@ -1,0 +1,40 @@
+# ── Python ───────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+
+# ── Runtime data, database & secrets — NEVER commit ──────
+data/
+*.db
+*.db-wal
+*.db-shm
+secret_key.txt
+
+# ── Runtime directories ──────────────────────────────────
+logs/
+uploads/
+backups/
+exports/
+
+# ── Sensitive business documents / customer data ─────────
+# (POs, invoices, quotations, trackers — keep these private)
+*.pdf
+*.xlsx
+*.xls
+*.csv
+
+# ── Local / editor / OS ──────────────────────────────────
+.claude/
+.superpowers/
+.DS_Store
+Thumbs.db
+*.log
+cloudflared.exe
+
+# stray local file
+D:Q-Service360clear_chat_history.html

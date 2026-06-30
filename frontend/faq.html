@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q-Service360 FAQ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .search-box {
+            padding: 30px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-box button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #5568d3;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .toc h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .toc ul {
+            list-style: none;
+            column-count: 2;
+            gap: 20px;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .qa-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .qa-item:hover {
+            background: #eef0ff;
+            transform: translateX(5px);
+        }
+
+        .qa-item strong {
+            color: #333;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .qa-item strong:before {
+            content: "Q: ";
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .qa-item p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .qa-item p:before {
+            content: "A: ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 4px;
+        }
+
+        .qa-item ol, .qa-item ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+
+        .qa-item li {
+            margin-bottom: 4px;
+            color: #666;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .back-to-app {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .back-to-app:hover {
+            background: #5568d3;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .search-results {
+            margin-bottom: 30px;
+        }
+
+        .search-results h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .toc ul {
+                column-count: 1;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Q-Service360 FAQ</h1>
+            <p>Frequently Asked Questions & Help Guide</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search FAQ... (e.g., 'add contact', 'payment', 'ticket')">
+            <button onclick="performSearch()">Search</button>
+        </div>
+
+        <div class="content">
+            <a href="/app" class="back-to-app">← Back to App</a>
+
+            <div id="searchResults" class="search-results hidden">
+                <!-- Search results will be displayed here -->
+            </div>
+
+            <div id="faqContent" class="faq-content">
+                <!-- FAQ will be loaded from FAQ.md -->
+            </div>
+
+            <footer>
+                <p><strong>Can't find what you're looking for?</strong> Click the 💬 chatbot button in the app for more help!</p>
+                <p style="margin-top: 10px; font-size: 0.9em;">Last updated: 2026-06-14</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Load and parse FAQ
+        let faqData = [];
+
+        async function loadFAQ() {
+            try {
+                const response = await fetch('/FAQ.md');
+                const markdown = await response.text();
+                parseFAQ(markdown);
+                displayFAQ();
+            } catch (error) {
+                console.error('Error loading FAQ:', error);
+                document.getElementById('faqContent').innerHTML = '<p>Error loading FAQ. Please try refreshing the page.</p>';
+            }
+        }
+
+        function parseFAQ(markdown) {
+            const lines = markdown.split('\n');
+            let currentSection = '';
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+
+                // Section headers
+                if (line.startsWith('## ')) {
+                    currentSection = line.replace('## ', '').trim();
+                    faqData.push({ type: 'section', title: currentSection });
+                }
+                // Questions
+                else if (line.startsWith('### Q:')) {
+                    const question = line.replace('### Q: ', '').trim();
+                    let answer = '';
+
+                    // Collect answer lines
+                    i++;
+                    while (i < lines.length && !lines[i].startsWith('###') && !lines[i].startsWith('##')) {
+                        if (lines[i].startsWith('**A:**')) {
+                            answer += lines[i].replace('**A:**', '').trim() + ' ';
+                        } else if (answer && lines[i].trim()) {
+                            answer += lines[i].trim() + ' ';
+                        }
+                        i++;
+                    }
+                    i--;
+
+                    faqData.push({
+                        type: 'qa',
+                        question: question,
+                        answer: answer.trim(),
+                        section: currentSection
+                    });
+                }
+            }
+        }
+
+        function displayFAQ() {
+            const toc = document.querySelector('.toc');
+            const sections = new Set();
+
+            faqData.forEach(item => {
+                if (item.type === 'section') {
+                    sections.add(item.title);
+                }
+            });
+
+            // Build table of contents
+            const tocUL = document.createElement('ul');
+            sections.forEach(section => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#' + section.toLowerCase().replace(/ /g, '-');
+                a.textContent = section;
+                li.appendChild(a);
+                tocUL.appendChild(li);
+            });
+
+            toc.innerHTML = '<h2>Table of Contents</h2>';
+            toc.appendChild(tocUL);
+
+            // Build FAQ content
+            const content = document.getElementById('faqContent');
+            let html = '';
+
+            let currentSection = '';
+            faqData.forEach(item => {
+                if (item.type === 'section') {
+                    if (currentSection) html += '</div>';
+                    currentSection = item.title;
+                    html += `<div class="section" id="${currentSection.toLowerCase().replace(/ /g, '-')}">
+                        <h2>${currentSection}</h2>`;
+                } else if (item.type === 'qa') {
+                    html += `<div class="qa-item">
+                        <strong>${item.question}</strong>
+                        <p>${item.answer}</p>
+                    </div>`;
+                }
+            });
+            if (currentSection) html += '</div>';
+
+            content.innerHTML = html;
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            if (!query) {
+                document.getElementById('searchResults').classList.add('hidden');
+                document.getElementById('faqContent').classList.remove('hidden');
+                return;
+            }
+
+            const results = faqData.filter(item => {
+                if (item.type !== 'qa') return false;
+                const searchText = (item.question + ' ' + item.answer).toLowerCase();
+                return searchText.includes(query);
+            });
+
+            const resultsDiv = document.getElementById('searchResults');
+            const contentDiv = document.getElementById('faqContent');
+
+            if (results.length === 0) {
+                resultsDiv.innerHTML = '<h3>No results found for "' + query + '"</h3><p>Try a different search term or browse the FAQ below.</p>';
+            } else {
+                let html = `<h3>Found ${results.length} result${results.length !== 1 ? 's' : ''} for "${query}"</h3>`;
+                results.forEach(item => {
+                    const highlighted = item.question.replace(
+                        new RegExp(`(${query})`, 'gi'),
+                        '<span class="highlight">$1</span>'
+                    );
+                    html += `<div class="qa-item">
+                        <strong>${highlighted}</strong>
+                        <p>${item.answer}</p>
+                    </div>`;
+                });
+                resultsDiv.innerHTML = html;
+            }
+
+            resultsDiv.classList.remove('hidden');
+            contentDiv.classList.add('hidden');
+        }
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        // Load FAQ when page loads
+        window.addEventListener('load', loadFAQ);
+    </script>
+</body>
+</html>

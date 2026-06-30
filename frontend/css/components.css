@@ -1,0 +1,216 @@
+/* ── UTILITY ── */
+.hidden { display: none !important; }
+
+/* ── CSS TOGGLE SWITCH (works without JS) ── */
+.qs-toggle { position:relative; width:46px; height:26px; cursor:pointer; display:inline-block; flex-shrink:0; }
+.qs-toggle input { opacity:0; width:0; height:0; position:absolute; }
+.qs-toggle .track {
+  position:absolute; inset:0; border-radius:13px;
+  background:#d1d5db; transition:background .2s;
+}
+.qs-toggle input:checked + .track { background:#2563eb; }
+.qs-toggle .thumb {
+  position:absolute; top:3px; left:3px;
+  width:20px; height:20px; border-radius:50%;
+  background:#fff; transition:left .2s;
+  box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.qs-toggle input:checked ~ .track .thumb,
+.qs-toggle input:checked + .track + .thumb { left:23px; }
+/* thumb is INSIDE .track so we use child selector */
+.qs-toggle .track .thumb { position:absolute; top:3px; left:3px; width:20px; height:20px;
+  border-radius:50%; background:#fff; transition:left .2s; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+.qs-toggle input:checked + .track .thumb { left:23px; }
+
+/* ── CARDS ── */
+.card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; }
+.card-header { padding: 12px 16px; border-bottom: 1px solid var(--card-border);
+               display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-title  { font-size: 13px; font-weight: 700; color: var(--text-1); }
+.card-body   { padding: 16px; }
+
+/* ── TABLE ── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table thead th {
+  background: var(--kpi-bg); color: var(--text-3);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+  padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--card-border);
+}
+.data-table tbody td {
+  padding: 10px 14px; color: var(--text-2); font-size: 12px;
+  border-bottom: 1px solid var(--card-border2); vertical-align: middle;
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr { transition: background .1s; position: relative; }
+.data-table tbody tr:hover { background: var(--row-hover); }
+
+/* left-border status bar */
+.row-status-cell { width: 4px; padding: 0 !important; }
+.row-status-bar  { width: 4px; height: 36px; border-radius: 2px; }
+.rs-green { background: #10b981; }
+.rs-amber { background: #f59e0b; }
+.rs-red   { background: #ef4444; }
+.rs-blue  { background: #3b82f6; }
+.rs-slate { background: #94a3b8; }
+
+/* ── PILLS ── */
+.pill { display: inline-flex; align-items: center; gap: 4px;
+        font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 12px; }
+.pill-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.pill-green { background: var(--pill-green-bg); color: var(--pill-green-text); }
+.pill-amber { background: var(--pill-amber-bg); color: var(--pill-amber-text); }
+.pill-red   { background: var(--pill-red-bg);   color: var(--pill-red-text);   }
+.pill-blue  { background: var(--pill-blue-bg);  color: var(--pill-blue-text);  }
+.pill-slate { background: var(--pill-slate-bg); color: var(--pill-slate-text); }
+
+/* ── BADGES ── */
+.badge { font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 10px; }
+.badge-green { background: var(--pill-green-bg); color: var(--pill-green-text); }
+.badge-amber { background: var(--pill-amber-bg); color: var(--pill-amber-text); }
+.badge-red   { background: var(--pill-red-bg);   color: var(--pill-red-text);   }
+.badge-blue  { background: var(--pill-blue-bg);  color: var(--pill-blue-text);  }
+
+/* ── BUTTONS ── */
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px;
+       border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;
+       border: none; transition: all .15s; text-decoration: none; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-outline { background: transparent; color: var(--text-2); border: 1px solid var(--card-border); }
+.btn-outline:hover { background: var(--row-hover); }
+.btn-danger  { background: var(--red); color: #fff; }
+.btn-sm { padding: 4px 10px; font-size: 11px; }
+
+/* ── FORM INPUTS ── */
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 11px; font-weight: 600; color: var(--text-4);
+              margin-bottom: 5px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; background: var(--input-bg); border: 1px solid var(--input-border);
+  border-radius: 7px; padding: 8px 12px; color: var(--text-1); font-size: 12.5px;
+  transition: border-color .15s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+/* ── MODAL ── */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45);
+                  z-index: 900; display: none; align-items: center; justify-content: center; }
+.modal-backdrop.open { display: flex; }
+.modal { background: var(--modal-bg); border: 1px solid var(--card-border);
+         border-radius: 14px; padding: 24px; min-width: 500px; max-width: 720px;
+         width: 90vw; max-height: 90vh; overflow-y: auto;
+         box-shadow: 0 24px 64px rgba(0,0,0,.25); }
+.modal-header { display: flex; align-items: center; justify-content: space-between;
+                margin-bottom: 20px; }
+.modal-title  { font-size: 15px; font-weight: 700; color: var(--text-1); }
+.modal-close  { width: 28px; height: 28px; border-radius: 6px; border: none;
+                background: var(--row-hover); cursor: pointer; font-size: 16px;
+                color: var(--text-3); display: flex; align-items: center; justify-content: center; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;
+                padding-top: 16px; border-top: 1px solid var(--card-border); }
+
+/* ── ROW HOVER POPUP ── */
+.row-popup { display: none; position: absolute; right: 16px; top: 50%;
+             transform: translateY(-60%); z-index: 200;
+             background: var(--popup-bg); border: 1px solid var(--accent);
+             border-radius: 12px; padding: 16px; min-width: 290px;
+             box-shadow: 0 16px 48px rgba(0,0,0,.2); pointer-events: none; }
+[data-theme="dark"] .row-popup { box-shadow: 0 16px 48px rgba(0,0,0,.55); }
+tr:hover .row-popup { display: block; }
+.popup-header { display: flex; align-items: flex-start; gap: 10px;
+                margin-bottom: 12px; padding-bottom: 10px;
+                border-bottom: 1px solid var(--card-border); }
+.popup-id   { font-size: 13px; font-weight: 700; color: var(--text-1); }
+.popup-sub  { font-size: 10.5px; color: var(--text-3); margin-top: 1px; }
+.popup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; }
+.popup-field label { display: block; font-size: 9px; font-weight: 700;
+                     text-transform: uppercase; letter-spacing: .05em;
+                     color: var(--text-3); margin-bottom: 2px; }
+.popup-field span  { font-size: 11.5px; color: var(--text-2); }
+.popup-actions { display: flex; gap: 6px; margin-top: 12px;
+                 padding-top: 10px; border-top: 1px solid var(--card-border); }
+.popup-action-btn { flex: 1; text-align: center; padding: 5px 0; border-radius: 6px;
+                    font-size: 10.5px; font-weight: 600; cursor: pointer;
+                    background: var(--sb-active-bg); color: var(--sb-active-text);
+                    border: 1px solid var(--sb-active-border); }
+.popup-action-btn.danger { background: var(--pill-red-bg); color: var(--pill-red-text);
+                            border-color: var(--red); }
+
+/* ── TOPBAR ELEMENTS ── */
+.topbar-status { display: flex; align-items: center; gap: 14px; font-size: 11.5px;
+                 color: var(--text-3); }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 32px; height: 32px; background: var(--kpi-bg);
+            border: 1px solid var(--card-border); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; cursor: pointer; position: relative; }
+.notif-badge { position: absolute; top: -4px; right: -4px; background: var(--red);
+               color: #fff; font-size: 8px; font-weight: 700; width: 15px; height: 15px;
+               border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.user-avatar { width: 32px; height: 32px; border-radius: 50%;
+               background: linear-gradient(135deg,#2563eb,#7c3aed);
+               display: flex; align-items: center; justify-content: center;
+               color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+/* ── FILTER BAR ── */
+.filter-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+              background: var(--card-bg); border: 1px solid var(--card-border);
+              border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+.filter-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+                letter-spacing: .06em; color: var(--text-3); }
+.filter-btn { padding: 4px 12px; border-radius: 5px; font-size: 11.5px;
+              font-weight: 600; cursor: pointer; }
+.filter-btn-active { background: var(--accent); color: #fff; border: none; }
+.filter-btn-ghost  { background: transparent; color: var(--text-3);
+                     border: 1px solid var(--card-border); }
+
+/* ── QUENCH LOGO — TOPBAR THEMING ── */
+/* Dark theme: invert to white */
+[data-theme="dark"] #topbarLogo {
+  filter: brightness(0) invert(1);
+  opacity: .7;
+}
+/* Light theme: keep the original brand blue */
+[data-theme="light"] #topbarLogo {
+  filter: none;
+  opacity: .85;
+}
+
+/* ── TICKET KANBAN ── */
+.ticket-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 14px;
+  transition: box-shadow .15s, transform .1s;
+}
+.ticket-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  transform: translateY(-1px);
+}
+[data-theme="dark"] .ticket-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,.35);
+}
+
+/* ── TOAST NOTIFICATIONS ── */
+#toastContainer {
+  position: fixed; bottom: 24px; right: 24px;
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 9999; pointer-events: none;
+}
+.toast {
+  padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  min-width: 220px; max-width: 360px; pointer-events: all;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  animation: toastIn .2s ease;
+}
+.toast-success { background:var(--pill-green-bg); color:var(--pill-green-text); border:1px solid var(--green); }
+.toast-error   { background:var(--pill-red-bg);   color:var(--pill-red-text);   border:1px solid var(--red);   }
+.toast-info    { background:var(--pill-blue-bg);  color:var(--pill-blue-text);  border:1px solid var(--blue);  }
+@keyframes toastIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
